@@ -24,8 +24,12 @@ int main(int argc, char** argv)
    ofstream publicOut(argv[1]); // output file for public key
    ofstream privateOut(argv[2]); // output file for private key
 
-   ReallyLongInt p = make_large_prime();
+	ReallyLongInt p = make_large_prime();
    ReallyLongInt q = make_large_prime();
+   while(q == p)
+   {
+      q = make_large_prime();
+   }
    cout << "Using p: " << p << endl;
    cout << "Using q: " << q << endl;
    
