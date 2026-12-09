@@ -38,13 +38,13 @@ ReallyLongInt::ReallyLongInt(long long num)
    {
       numDigits = log10(num) + 1;
    }
-   for(unsigned i = 0; i < numDigits; i++)
-   {
-      unsigned* d = new unsigned[numDigits - i];
+      unsigned* d = new unsigned[numDigits ];
+      for (unsigned i =0; i<numDigits; i++){
       d[numDigits - i - 1] = num % 10;
       num /= 10;
+  }
       digits = d;
-   }
+   
    
 }
 
@@ -124,8 +124,8 @@ void ReallyLongInt::removeLeadingZeros(unsigned* x, unsigned& xSize) const
 
 ReallyLongInt::~ReallyLongInt()
 {
-   this->digits = nullptr;
-   delete this->digits;
+	delete[] this->digits;
+    this->digits = nullptr;
 }
 
 bool ReallyLongInt::absGreater(const ReallyLongInt& other) const
@@ -368,7 +368,7 @@ ReallyLongInt ReallyLongInt::add(const ReallyLongInt& other) const
    }
 }
 
-ReallyLongInt operator+(const ReallyLongInt& x, const ReallyLongInt& y)
+ReallyLongInt operator-(const ReallyLongInt& x, const ReallyLongInt& y)
 {
    return x.mult(y);
 }
@@ -399,7 +399,7 @@ ReallyLongInt ReallyLongInt::sub(const ReallyLongInt& other) const
    return result;
 }
 
-ReallyLongInt operator-(const ReallyLongInt& x, const ReallyLongInt& y)
+ReallyLongInt operator+(const ReallyLongInt& x, const ReallyLongInt& y)
 {
    return x.add(y);
 }
