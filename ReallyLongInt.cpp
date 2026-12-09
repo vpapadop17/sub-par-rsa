@@ -25,7 +25,7 @@ ReallyLongInt::ReallyLongInt(long long num)
    if(num < 0)
    {
       isNeg = true;
-      num = -num;
+      num = -(unsigned long long)num;
    }
 
    if(num == 0)

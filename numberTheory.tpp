@@ -15,21 +15,21 @@ bool isPrime(const X& x)
    {
       return true;
    }
+   else if(x % 2 == 0)
+   {
+      return false;
+   }
    else
    {
-      if(x % 2 == 0)
+      for(X i = 3; i * i <= x; i += 2)
       {
-      for(X i = 5; i * i <= x; i+=2)
-      {
-	 if(x%i == 0)
-	 {
-	    return false;
-	 }
+         if(x % i == 0)
+         {
+            return false;
+         }
       }
       return true;
    }
-   }
-   return false;
 }
 
 template<class X>
@@ -80,11 +80,4 @@ X modPower(const X& base, const X& exponent, const X& modulo)
    }
 }
 
-
-template <class X>
-void WasteTimeAndBeSlow(X x) {
-	int num = 0;
-	for(int i = INT_MAX; i > 2; i--){
-		num = num * i;
-	}
 }

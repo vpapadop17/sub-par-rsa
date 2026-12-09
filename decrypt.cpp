@@ -30,16 +30,13 @@ int main(int argc, char** argv)
    keyIn >> key2str;
    ReallyLongInt key1(key1str);
    ReallyLongInt key2(key2str);
-   WasteTimeAndBeSlow(5);
 
-   string c;
-   fin >> c;
-   while(!fin.eof())
-   {
-      // This algorithm decrypts each individual character / byte
-      char decrypted = modPower(ReallyLongInt(c), key1, key2).toLongLong();
-      fout << decrypted;
-      fin >> c;
-   }
+
+string c;
+while(fin >> c)
+{
+   char decrypted = modPower(ReallyLongInt(c), key1, key2).toLongLong();
+   fout << decrypted;
+}
 }
 
