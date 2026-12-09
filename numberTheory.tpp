@@ -79,5 +79,3 @@ X modPower(const X& base, const X& exponent, const X& modulo)
       }
    }
 }
-
-}

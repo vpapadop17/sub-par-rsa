@@ -33,7 +33,7 @@ int main(int argc, char** argv)
    while(fin.get(c))
    {
       // This algorithm encrypts each individual character / byte
-      ReallyLongInt encrypted = modPower(ReallyLongInt<unsigned char>(c), key1, key2);
+      ReallyLongInt encrypted = modPower(ReallyLongInt(static_cast<unsigned char>(c)), key1, key2);
       fout << encrypted << endl;
    }
 }
